@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tournoi Officiel Free Fire 1v1 • @cdx_18</title>
+  <style>
+    :root {
+      --bg-page: #F5F5F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0F2F5;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ECFDF5;
+      --border: #E5E7EB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 14px 14px 140px 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .app-wrap { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-card {
+      background: linear-gradient(145deg, #111827 0%, #1F2937 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.15);
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pill-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.18); color: #34D399;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+    }
+    .dot-live { width: 7px; height: 7px; background: #10B981; border-radius: 50%; }
+    .pill-season {
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+    }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 4px; user-select: none; cursor: pointer; }
+    .sub-brand { font-size: 13px; color: #9CA3AF; }
+    .sub-brand span { color: #FFFFFF; font-weight: 700; }
+    .meta-box {
+      margin-top: 12px; background: rgba(255, 255, 255, 0.08); padding: 10px 12px;
+      border-radius: 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; color: #E5E7EB;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi { background: rgba(255, 255, 255, 0.08); padding: 10px 6px; border-radius: 12px; text-align: center; }
+    .kpi-lbl { font-size: 10px; color: #9CA3AF; text-transform: uppercase; font-weight: 700; }
+    .kpi-val { font-size: 14px; font-weight: 800; margin-top: 2px; color: #FFFFFF; }
+    .kpi-val.emerald { color: #34D399; }
+
+    .sec-title { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .tag-ok { background: var(--emerald-soft); color: var(--emerald-dark); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; }
+    .rules { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+    .rules li { padding-left: 14px; position: relative; }
+    .rules li::before { content: "•"; position: absolute; left: 0; color: var(--emerald); font-weight: 800; }
+    .warn-box {
+      margin-top: 14px; background: var(--danger-bg); color: var(--danger);
+      padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 500;
+      border-left: 3px solid var(--danger);
+    }
+    .wave-box {
+      background: var(--bg-subtle); border-radius: 14px; padding: 13px;
+      margin-bottom: 14px; border: 1px solid var(--border);
+    }
+    .btn-wave {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--text-main); color: #FFFFFF; padding: 13px;
+      border-radius: 10px; font-size: 14px; font-weight: 700; margin-top: 10px;
+    }
+    .fg { margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
+    input, select {
+      width: 100%; padding: 11px 13px; font-size: 14.5px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-card); color: var(--text-main); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--emerald); }
+    .btn-emerald {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--emerald); color: #FFFFFF; border: none;
+      padding: 13.5px; border-radius: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-dark {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--text-main); color: #FFFFFF; border: none;
+      padding: 13.5px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    #ticketSection { display: none; border: 1.5px solid var(--emerald); }
+    .t-head {
+      background: var(--emerald-soft); color: var(--emerald-dark);
+      padding: 10px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 13.5px; margin-bottom: 12px;
+    }
+    .t-sheet {
+      background: var(--bg-subtle); border-radius: 12px; padding: 14px;
+      border: 1px dashed #C7C7CC; margin-bottom: 12px;
+    }
+    .t-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 13px; }
+    .t-line:last-child { border-bottom: none; }
+    .t-k { color: var(--text-muted); }
+    .t-v { font-weight: 700; font-family: "SF Mono", ui-monospace, monospace; text-align: right; }
+    .diam-card { border: 1.5px solid var(--emerald); background: linear-gradient(180deg, #FFFFFF 0%, #F2FBF7 100%); }
+    .diam-banner { width: 100%; border-radius: 12px; margin-bottom: 12px; display: block; max-height: 260px; object-fit: cover; border: 1px solid var(--border); }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px 10px 8px; z-index: 9000;
+    }
+    .nav-item {
+      background: none; border: none; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 11.5px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; padding: 4px;
+    }
+    .nav-pill { padding: 3px 18px; border-radius: 16px; font-size: 16px; }
+    .nav-item.active { color: var(--emerald-dark); font-weight: 700; }
+    .nav-item.active .nav-pill { background: var(--emerald-soft); }
+    #adminPanel { display: none; border: 2px solid var(--text-main); }
+    .foot-brand { text-align: center; font-size: 11.5px; color: var(--text-muted); padding-top: 4px; }
+    .fab-ai {
+    padding: 6px 11px; font-size: 11px;
+      position: fixed; bottom: 74px; right: 14px; background: var(--text-main); color: #FFFFFF;
+      border: none; border-radius: 50px; padding: 10px 15px; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 7px; box-shadow: 0 6px 20px rgba(0,0,0,0.18); cursor: pointer; z-index: 9100;
+    }
+        .ai-win {
+      position: fixed; bottom: 124px; right: 14px; left: 14px; max-width: 370px; margin-left: auto;
+      background: #FFFFFF; border-radius: 18px; box-shadow: 0 12px 36px rgba(0,0,0,0.18);
+      border: 1px solid var(--border); display: none; flex-direction: column; overflow: hidden; z-index: 9200;
+    }
+    .ai-hd { background: var(--bg-subtle); padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .ai-bd { padding: 12px; height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .b-bot, .b-usr { max-width: 85%; padding: 9px 12px; border-radius: 13px; font-size: 12.5px; line-height: 1.4; }
+    .b-bot { background: var(--bg-subtle); color: var(--text-main); align-self: flex-start; }
+    .b-usr { background: var(--emerald); color: #FFFFFF; align-self: flex-end; }
+    .ai-chips { padding: 7px 10px; display: flex; gap: 6px; overflow-x: auto; background: var(--bg-subtle); border-top: 1px solid var(--border); }
+    .chip { white-space: nowrap; background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; }
+    .ai-in { display: flex; padding: 8px; gap: 6px; border-top: 1px solid var(--border); }
+    .ai-in input { flex: 1; padding: 8px 11px; font-size: 13px; border-radius: 18px; }
+    .ai-in button { background: var(--emerald); color: #FFFFFF; border: none; border-radius: 18px; padding: 0 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+  <div class="app-wrap">
+    <header class="hero-card" id="tournamentHero">
+
+      <div class="top-row">
+        <div class="pill-live"><span class="dot-live"></span> INSCRIPTIONS OUVERTES</div>
+        <div class="pill-season" id="seasonBadge">Saison 1</div>
+      </div>
+      <h1 id="mainTitle">Tournoi Free Fire Officiel</h1>
+      <p class="sub-brand">Par <span>CØDEX (@cdx_18)</span> • Qualification 1v1 / 2v2 • Finale 100 % 1v1</p>
+
+      <div class="meta-box">
+        <div>📅 <strong>Prochain match :</strong> <span id="matchDateDisplay">Samedi 26 Déc à 20h00</span></div>
+        <div>🏆 <strong>Dernier Champion :</strong> <span id="lastChampDisplay">Saison inaugurale en cours</span></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">Entrée</div>
+          <div class="kpi-val">1 000 FCFA</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Validés</div>
+          <div class="kpi-val" id="playersCount">0 / 8 Joureurs</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Cashprize</div>
+          <div class="kpi-val emerald" id="prizeEstimate">Cagnotte Live</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ONGLET 1 : TOURNOI -->
+    <div class="tab-pane active" id="paneTournoi">
+      <section class="card" id="formSection">
+        <div class="sec-title">
+          <span>Inscription Officielle</span>
+          <span class="tag-ok">1 000 FCFA</span>
+        </div>
+        <div class="wave-box">
+          <div style="font-size:12.5px; color:var(--text-muted);">
+            <strong>Étape 1 :</strong> Appuyez sur le bouton ci-dessous pour ouvrir Wave et envoyer exactement <strong>1 000 FCFA</strong>, puis validez votre fiche.
+          </div>
+          <a href="https://wave.com" target="_blank" id="wavePayLink" class="btn-wave">Payer 1 000 FCFA via Wave</a>
+        </div>
+
+        <form id="registrationForm">
+          <div class="fg">
+            <label for="realName">Nom et Prénom réels</label>
+            <input type="text" id="realName" placeholder="Ex : Kouassi Jean" required />
+          </div>
+          <div class="fg">
+            <label for="ffPseudo">Pseudo Free Fire exact</label>
+            <input type="text" id="ffPseudo" placeholder="Ex : KING_CI_225" required />
+          </div>
+          <div class="fg">
+            <label for="ffUid">ID Joueur Free Fire</label>
+            <input type="number" id="ffUid" placeholder="Ex : 245891034" required />
+          </div>
+          <div class="fg">
+            <label for="waveTxId">Nom affiché sur votre Wave (ou heure du transfert)</label>
+            <input type="text" id="waveTxId" placeholder="Ex : Kouassi Jean - 14h20" required />
+          </div>
+          <button type="submit" class="btn-emerald" id="submitBtn">Valider & Générer mon Ticket</button>
+        </form>
+      </section>
+
+      <section class="card" id="ticketSection">
+        <div class="t-head">TICKET OFFICIEL GÉNÉRÉ • ACCÈS GROUPE TIKTOK</div>
+        <div style="background:var(--bg-subtle); padding:11px 12px; border-radius:12px; font-size:12.5px; margin-bottom:12px; border-left:3px solid var(--emerald);">
+          <strong>Dernière étape obligatoire :</strong><br/>
+          1. Appuyez sur <strong>Copier mon Ticket Officiel</strong>.<br/>
+          2. Ouvrez le <strong>Groupe Privé TikTok (@cdx_18)</strong>.<br/>
+          3. <strong>Collez votre Ticket + envoyez la capture de votre reçu Wave</strong> dans le groupe pour recevoir l'ID de la salle.
+        </div>
+        <div class="t-sheet" id="ticketVisualRows"></div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="background:var(--emerald-soft); color:var(--emerald-dark); padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:600; margin-bottom:10px;">
+          ⚠️ Copiez votre ticket ci-dessous, ouvrez le Groupe Privé TikTok et collez votre ticket + votre capture Wave.
+        </div>
+          <button type="button" class="btn-emerald" id="copyTicketBtn">1. Copier mon Ticket Officiel</button>
+          <a href="https://tiktok.me" target="_blank" class="btn-dark">2. Rejoindre le Groupe Privé TikTok (@cdx_18)</a>
+          <button type="button" id="newRegBtn" style="background:none; border:none; color:var(--text-muted); font-size:12px; text-decoration:underline; cursor:pointer; margin-top:4px;">Inscrire un autre joueur</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ONGLET 2 : RÈGLES -->
+    <div class="tab-pane" id="paneRegles">
+      <section class="card">
+        <div class="sec-title">
+          <span>Règlement Officiel</span>
+          <span class="tag-ok">Clash Squad</span>
+        </div>
+        <ul class="rules">
+          <li><strong>Format évolutif :</strong> Phases éliminatoires en 1v1 (ou 2v2 si nombreux inscrits), Demi-finales et Finale obligatoirement en 1v1.</li>
+          <li><strong>Cashprize garanti :</strong> Le champion de la finale 1v1 remporte le Cashprize officiel de la session, versé immédiatement par Wave après validation de sa victoire (minimum 8 inscrits requis, sinon remboursement intégral).</li>
+          <li><strong>Fair-play strict :</strong> Téléphone mobile uniquement (émulateurs PC interdits), interdiction des grenades, flashs et accès aux toits/glitchs.</li>
+          <li><strong>Convocation :</strong> L'ID et le mot de passe de la salle sont partagés uniquement dans le Groupe Privé TikTok (@cdx_18) 10 minutes avant le début.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>Preuve obligatoire :</strong> Le vainqueur doit envoyer immédiatement la capture d'écran de l'écran de victoire (scores visibles) dans le Groupe Privé TikTok (@cdx_18). Sans preuve = disqualification immédiate sans remboursement.
+        </div>
+      </section>
+    </div>
+
+    <!-- ONGLET 3 : BOUTIQUE PARTENAIRE DIAMANTS -->
+    <div class="tab-pane" id="paneDiamants">
+      <section class="card diam-card">
+        <div class="sec-title">
+          <span>Recharge Diamants Free Fire</span>
+          <span class="tag-ok">Partenaire @cdx_18</span>
+        </div>
+        <img src="diamants.jpg" onerror="this.style.display='none'" class="diam-banner" alt="Offre Diamants Free Fire" />
+        <p id="partnerPromoText" style="font-size:13px; margin-bottom:12px;">Recharge Diamants Free Fire Officielle • Paiement Wave rapide & sécurisé</p>
+
+        <form id="diamondOrderForm">
+          <div class="fg">
+            <label for="diamPseudo">Votre Pseudo Free Fire</label>
+            <input type="text" id="diamPseudo" placeholder="Ex : KING_CI_225" required />
+          </div>
+          <div class="fg">
+            <label for="diamUid">Votre ID Joueur Free Fire</label>
+            <input type="number" id="diamUid" placeholder="Ex : 245891034" required />
+          </div>
+          <div class="fg">
+            <label for="diamPack">Pack souhaité</label>
+            <select id="diamPack">
+              <option value="100 Diamants">100 Diamants</option>
+              <option value="310 Diamants">310 Diamants</option>
+              <option value="520 Diamants">520 Diamants</option>
+              <option value="1 060 Diamants">1 060 Diamants</option>
+              <option value="Abonnement Hebdo / Mensuel">Abonnement Hebdo / Mensuel</option>
+              <option value="Passe Booyah">Passe Booyah</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-emerald">Commander & Ouvrir WhatsApp</button>
+        </form>
+
+        <div id="diamondTicketBox" style="display:none; margin-top:14px;">
+          <div class="t-head">Commande Partenaire Prête ✓</div>
+          <div class="t-sheet" id="diamondTicketText" style="font-family:monospace; font-size:12.5px; white-space:pre-wrap;"></div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a href="#" target="_blank" id="partnerContactLink" class="btn-emerald">1. Envoyer sur WhatsApp du Vendeur</a>
+            <button type="button" class="btn-dark" id="copyDiamOrderBtn">2. Copier ma commande</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANNEAU ADMIN SECRET (10 clics sur le titre + Code PIN 20112011) -->
+    <section class="card" id="adminPanel">
+      <div class="sec-title">
+        <span>Configuration Rapide (@cdx_18)</span>
+        <button type="button" id="closeAdminBtn" style="background:none; border:none; font-size:22px; cursor:pointer;">&times;</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        Remplissez vos infos puis cliquez sur <strong>Copier mon Lien Officiel</strong> : toute personne qui clique sur ce lien verra automatiquement vos réglages à jour.
+      </p>
+
+      <div class="fg">
+        <label>Saison active :</label>
+        <input type="text" id="adminSeasonInput" value="Saison 1" />
+      </div>
+      <div class="fg">
+        <label>Nombre de joueurs validés (ex : 5) :</label>
+        <input type="number" id="adminCountInput" value="0" min="0" />
+      </div>
+      <div class="fg">
+        <label>Montant Cashprize affiché (ex : 5 000 FCFA ou Cagnotte Live) :</label>
+        <input type="text" id="adminPrizeInput" value="Cagnotte Live" />
+      </div>
+      <div class="fg">
+        <label>Date & Heure du match :</label>
+        <input type="text" id="adminDateInput" value="Samedi 26 Déc à 20h00" />
+      </div>
+      <div class="fg">
+        <label>Dernier Champion affiché :</label>
+        <input type="text" id="adminChampInput" value="Saison inaugurale en cours" />
+      </div>
+      <div class="fg">
+        <label>Lien de paiement Wave (masqué aux visiteurs) :</label>
+        <input type="url" id="adminWaveUrlInput" placeholder="https://wave.com..." />
+      </div>
+      <div class="fg">
+        <label>Lien WhatsApp Vendeur Diamants (ex : https://wa.me...) :</label>
+        <input type="url" id="adminDiamLinkInput" placeholder="https://wa.me..." />
+      </div>
+      <div class="fg">
+        <label>Texte Offre Partenaire Diamants :</label>
+        <input type="text" id="adminDiamTextInput" value="Recharge Diamants Free Fire Officielle • Paiement Wave rapide & sécurisé" />
+      </div>
+
+      <button type="button" id="generateShareLinkBtn" class="btn-emerald">Copier mon Lien Officiel Configuré</button>
+      <div id="shareLinkFeedback" style="font-size:12px; color:var(--emerald-dark); font-weight:700; margin-top:8px;"></div>
+    </section>
+
+    <footer class="foot-brand">Organisation & Arbitrage Officiel • @cdx_18</footer>
+  </div>
+
+  <!-- BOUTON FLOTTANT ASSISTANT ARBITRE -->
+  <button type="button" class="fab-ai" id="chatFabBtn">
+    <span class="dot-live"></span> Aide
+  </button>
+
+  <div class="ai-win" id="chatWindow">
+    <div class="ai-hd">
+      <div>
+        <div style="font-size:13.5px; font-weight:700;">Support & Arbitrage @cdx_18</div>
+        <div style="font-size:11px; color:var(--emerald-dark); font-weight:600;">● En ligne</div>
+      </div>
+      <button type="button" id="closeChatBtn" style="background:none; border:none; font-size:20px; cursor:pointer;">&times;</button>
+    </div>
+    <div class="ai-bd" id="chatMessages">
+      <div class="b-bot">Bonjour ! Posez votre question sur l'inscription à 1 000 FCFA, le Groupe Privé TikTok ou la boutique Diamants.</div>
+    </div>
+    <div class="ai-chips">
+      <button type="button" class="chip" data-q="Comment payer ?">Comment payer ?</button>
+      <button type="button" class="chip" data-q="Cashprize ?">Cashprize ?</button>
+      <button type="button" class="chip" data-q="Groupe TikTok">Groupe TikTok</button>
+      <button type="button" class="chip" data-q="Diamants">Diamants</button>
+    </div>
+    <div class="ai-in">
+      <input type="text" id="chatInput" placeholder="Écrire une question..." />
+      <button type="button" id="chatSendBtn">Envoyer</button>
+    </div>
+  </div>
+
+  <!-- BARRE DE NAVIGATION FIXE EN BAS STYLE WHATSAPP (3 ONGLETS) -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-pane="paneTournoi">
+      <span class="nav-pill">🏆</span>
+      <span>Tournoi</span>
+    </button>
+    <button type="button" class="nav-item" data-pane="paneRegles">
+      <span class="nav-pill">📜</span>
+      <span>Règles</span>
+    </button>
+    <button type="button" class="nav-item" data-pane="paneDiamants">
+      <span class="nav-pill">💎</span>
+      <span>Diamants</span>
+    </button>
+  </nav>
+
+  <script>
+    const ADMIN_PIN = "20112011";
+    const TIKTOK_GROUP_URL = "https://tiktok.me";
+
+    let partnerWhatsappUrl = "https://wa.me";
+    let currentTicketRawText = "";
+    let currentDiamOrderText = "";
+
+    function copyTextSafe(text, callback) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(callback).catch(() => fallbackCopy(text, callback));
+      } else {
+        fallbackCopy(text, callback);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      if (callback) callback();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    // Navigation Barre Fixe WhatsApp en bas
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-pane");
+        document.getElementById(target).classList.add("active");
+        document.getElementById("tournamentHero").style.display = (target === "paneTournoi") ? "block" : "none";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Application automatique des réglages depuis le lien partagé
+    function applyUrlConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get("s") || "Saison 1";
+      const c = params.get("c") || "0";
+      const p = params.get("p") || "Cagnotte Live";
+      const d = params.get("d") || "Samedi 26 Déc à 20h00";
+      const ch = params.get("ch") || "Saison inaugurale en cours";
+      const w = params.get("w") || "https://wave.com";
+      const wa = params.get("wa") || "https://wa.me";
+      const dt = params.get("dt") || "Recharge Diamants Free Fire Officielle • Paiement Wave rapide & sécurisé";
+
+      const countNum = parseInt(c, 10) || 0;
+
+      document.getElementById("seasonBadge").textContent = s;
+      document.getElementById("playersCount").textContent = countNum + " / 8 Joueurs";
+      document.getElementById("prizeEstimate").textContent = p;
+      document.getElementById("matchDateDisplay").textContent = d;
+      document.getElementById("lastChampDisplay").textContent = ch;
+      document.getElementById("wavePayLink").href = w;
+      document.getElementById("partnerPromoText").textContent = dt;
+      partnerWhatsappUrl = wa;
+
+      document.getElementById("adminSeasonInput").value = s;
+      document.getElementById("adminCountInput").value = countNum;
+      document.getElementById("adminPrizeInput").value = p;
+      document.getElementById("adminDateInput").value = d;
+      document.getElementById("adminChampInput").value = ch;
+      if (params.get("w")) document.getElementById("adminWaveUrlInput").value = w;
+      if (params.get("wa")) document.getElementById("adminDiamLinkInput").value = wa;
+      document.getElementById("adminDiamTextInput").value = dt;
+    }
+
+    // Affichage du Ticket Officiel
+    function displayTicket(data) {
+      currentTicketRawText =
+`========================================
+TICKET OFFICIEL • TOURNOI FREE FIRE
+Organisation : CØDEX (@cdx_18)
+========================================
+Réf. Ticket   : ${data.ticket_code}
+Saison        : ${data.saison}
+Date & Heure  : ${data.date_str}
+----------------------------------------
+Joueur (Nom)  : ${data.nom_reel}
+Pseudo FF     : ${data.pseudo_ff}
+ID Free Fire  : ${data.uid_ff}
+Mode / Finale : 1v1 / 2v2 -> Finale 1v1
+Montant Payé  : 1 000 FCFA (Wave)
+Preuve Wave   : ${data.wave_info}
+----------------------------------------
+RÈGLE OBLIGATOIRE :
+Capture d'écran de victoire obligatoire
+dans le Groupe Privé TikTok (@cdx_18)
+dès la fin du duel sinon disqualification.
+========================================`;
+
+      document.getElementById("ticketVisualRows").innerHTML = `
+        <div class="t-line"><span class="t-k">Référence Ticket</span><span class="t-v" style="color:var(--emerald-dark);">${escapeHtml(data.ticket_code)}</span></div>
+        <div class="t-line"><span class="t-k">Saison</span><span class="t-v">${escapeHtml(data.saison)}</span></div>
+        <div class="t-line"><span class="t-k">Date & Heure</span><span class="t-v">${escapeHtml(data.date_str)}</span></div>
+        <div class="t-line"><span class="t-k">Nom Réel</span><span class="t-v">${escapeHtml(data.nom_reel)}</span></div>
+        <div class="t-line"><span class="t-k">Pseudo Free Fire</span><span class="t-v">${escapeHtml(data.pseudo_ff)}</span></div>
+        <div class="t-line"><span class="t-k">ID Free Fire</span><span class="t-v">${escapeHtml(data.uid_ff)}</span></div>
+        <div class="t-line"><span class="t-k">Montant</span><span class="t-v">1 000 FCFA (Wave)</span></div>
+        <div class="t-line"><span class="t-k">Preuve Wave</span><span class="t-v">${escapeHtml(data.wave_info)}</span></div>
+      `;
+      document.getElementById("formSection").style.display = "none";
+      document.getElementById("ticketSection").style.display = "block";
+    }
+
+    const savedTicket = localStorage.getItem("cdx_last_ticket");
+    if (savedTicket) { try { displayTicket(JSON.parse(savedTicket)); } catch (e) {} }
+
+    document.getElementById("newRegBtn").addEventListener("click", () => {
+      localStorage.removeItem("cdx_last_ticket");
+      document.getElementById("ticketSection").style.display = "none";
+      document.getElementById("formSection").style.display = "block";
+    });
+
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("fr-FR") + " à " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      const ticketObj = {
+        ticket_code: "CDX-" + Math.floor(100000 + Math.random() * 900000),
+        saison: document.getElementById("seasonBadge").textContent,
+        date_str: dateStr,
+        nom_reel: document.getElementById("realName").value.trim(),
+        pseudo_ff: document.getElementById("ffPseudo").value.trim(),
+        uid_ff: document.getElementById("ffUid").value.trim(),
+        wave_info: document.getElementById("waveTxId").value.trim() + " (" + dateStr + ")"
+      };
+      localStorage.setItem("cdx_last_ticket", JSON.stringify(ticketObj));
+      displayTicket(ticketObj);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("copyTicketBtn").addEventListener("click", function () {
+      const btn = this;
+      copyTextSafe(currentTicketRawText, () => {
+        btn.textContent = "Ticket copié ✓ Collez-le dans le Groupe TikTok";
+        setTimeout(() => (btn.textContent = "1. Copier mon Ticket Officiel"), 3500);
+      });
+    });
+
+    // Boutique Diamants + Ouverture directe WhatsApp Vendeur
+    document.getElementById("diamondOrderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const pseudo_ff = document.getElementById("diamPseudo").value.trim();
+      const uid_ff = document.getElementById("diamUid").value.trim();
+      const pack_choisi = document.getElementById("diamPack").value;
+      const code_ref = "CDX-DIAM-" + Math.floor(1000 + Math.random() * 9000);
+
+      currentDiamOrderText =
+`Bonjour, je viens du site officiel @cdx_18 pour acheter des diamants Free Fire :
+• Code Parrainage : ${code_ref}
+• Pseudo FF : ${pseudo_ff}
+• ID Free Fire : ${uid_ff}
+• Pack souhaité : ${pack_choisi}`;
+
+      document.getElementById("diamondTicketText").textContent = currentDiamOrderText;
+
+      const baseWa = partnerWhatsappUrl.split("?")[0];
+      const finalWaUrl = (baseWa.includes("wa.me") || baseWa.includes("whatsapp.com"))
+        ? `${baseWa}?text=${encodeURIComponent(currentDiamOrderText)}`
+        : baseWa;
+
+      document.getElementById("partnerContactLink").href = finalWaUrl;
+      document.getElementById("diamondTicketBox").style.display = "block";
+    });
+
+    document.getElementById("copyDiamOrderBtn").addEventListener("click", function () {
+      const btn = this;
+      copyTextSafe(currentDiamOrderText, () => {
+        btn.textContent = "Commande copiée ✓";
+        setTimeout(() => (btn.textContent = "2. Copier ma commande"), 2500);
+      });
+    });
+
+    // Panneau Admin Secret (10 clics sur le titre + Code PIN 20112011)
+    let titleClicks = 0;
+    let clickTimer = null;
+    document.getElementById("mainTitle").addEventListener("click", () => {
+      titleClicks++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => (titleClicks = 0), 2500);
+      if (titleClicks >= 10) {
+        titleClicks = 0;
+        const pin = prompt("Code PIN Administration @cdx_18 :");
+        if (pin === ADMIN_PIN) {
+          document.getElementById("adminPanel").style.display = "block";
+          document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminPanel").style.display = "none";
+    });
+
+    document.getElementById("generateShareLinkBtn").addEventListener("click", () => {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams();
+      params.set("s", document.getElementById("adminSeasonInput").value.trim() || "Saison 1");
+      params.set("c", document.getElementById("adminCountInput").value.trim() || "0");
+      params.set("p", document.getElementById("adminPrizeInput").value.trim() || "Cagnotte Live");
+      params.set("d", document.getElementById("adminDateInput").value.trim() || "Samedi 26 Déc à 20h00");
+      params.set("ch", document.getElementById("adminChampInput").value.trim() || "En cours");
+
+      const waveVal = document.getElementById("adminWaveUrlInput").value.trim();
+      const waVal = document.getElementById("adminDiamLinkInput").value.trim();
+      const dtVal = document.getElementById("adminDiamTextInput").value.trim();
+
+      if (waveVal) params.set("w", waveVal);
+      if (waVal) params.set("wa", waVal);
+      if (dtVal) params.set("dt", dtVal);
+
+      const finalShareUrl = `${baseUrl}?${params.toString()}`;
+      copyTextSafe(finalShareUrl, () => {
+        document.getElementById("shareLinkFeedback").textContent = "Lien officiel copié ✓ Partage ce lien dans ta bio TikTok (@cdx_18) !";
+        window.history.replaceState({}, "", finalShareUrl);
+        applyUrlConfig();
+      });
+    });
+
+    // Assistant Arbitre Flottant
+    const chatFabBtn = document.getElementById("chatFabBtn");
+    const chatWindow = document.getElementById("chatWindow");
+    chatFabBtn.addEventListener("click", () => {
+      chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+    });
+    document.getElementById("closeChatBtn").addEventListener("click", () => { chatWindow.style.display = "none"; });
+
+    function getSmartReply(text) {
+      const q = text.toLowerCase();
+      if (q.includes("pay") || q.includes("wave") || q.includes("1000") || q.includes("comment")) {
+        return "Appuyez sur « Payer 1 000 FCFA via Wave », envoyez 1 000 FCFA, puis indiquez le nom de votre compte Wave et l'heure du transfert dans le formulaire.";
+      }
+      if (q.includes("gain") || q.includes("cash") || q.includes("prix") || q.includes("combien")) {
+        return "Le champion de la finale 1v1 remporte le Cashprize officiel affiché en haut de la page, versé immédiatement par Wave après validation de sa victoire (minimum 8 joueurs requis).";
+      }
+      if (q.includes("groupe") || q.includes("tiktok") || q.includes("salle") || q.includes("id")) {
+        return "Dès que vous validez le formulaire, le bouton d'accès au Groupe Privé TikTok (@cdx_18) apparaît sur votre ticket : collez-y votre ticket + votre capture Wave pour recevoir l'ID de la salle.";
+      }
+      if (q.includes("diamant")) {
+        return "Ouvrez l'onglet « Diamants » en bas de l'écran, choisissez votre pack et appuyez sur Commander : WhatsApp s'ouvrira directement chez notre vendeur partenaire avec votre code @cdx_18.";
+      }
+      return "Bienvenue sur le tournoi officiel @cdx_18 ! Utilisez la barre en bas pour naviguer entre le Tournoi (1 000 FCFA), les Règles et la boutique Diamants.";
+    }
+
+    function sendUserMessage(msg) {
+      if (!msg.trim()) return;
+      const box = document.getElementById("chatMessages");
+      const u = document.createElement("div");
+      u.className = "b-usr";
+      u.textContent = msg;
+      box.appendChild(u);
+      box.scrollTop = box.scrollHeight;
+      setTimeout(() => {
+        const b = document.createElement("div");
+        b.className = "b-bot";
+        b.textContent = getSmartReply(msg);
+        box.appendChild(b);
+        box.scrollTop = box.scrollHeight;
+      }, 250);
+    }
+
+    document.getElementById("chatSendBtn").addEventListener("click", () => {
+      const inp = document.getElementById("chatInput");
+      sendUserMessage(inp.value);
+      inp.value = "";
+    });
+    document.getElementById("chatInput").addEventListener("keypress", e => {
+      if (e.key === "Enter") { const inp = document.getElementById("chatInput"); sendUserMessage(inp.value); inp.value = ""; }
+    });
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => sendUserMessage(btn.getAttribute("data-q")));
+    });
+
+    applyUrlConfig();
+  </script>
+</body>
+</html>
